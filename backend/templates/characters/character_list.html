@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block title %}Персонажі — FNAS{% endblock %}
+
+{% block content %}
+<h1>Персонажі</h1>
+
+<div class="characters-grid">
+    {% for character in characters %}
+    <div class="character-card character-preview"
+         data-name="{{ character.name }}"
+         data-description="{{ character.description }}"
+         data-image="{% if character.image %}{{ character.image.url }}{% endif %}">
+
+        {% if character.image %}
+            <img src="{{ character.image.url }}" alt="{{ character.name }}">
+        {% endif %}
+
+        <div class="character-card-body">
+            <h2>{{ character.name }}</h2>
+            <p>{{ character.description|truncatewords:15 }}</p>
+        </div>
+
+        <!-- ПРИХОВАНА ІСТОРІЯ -->
+        <div class="hidden-history" style="display:none;">
+            {{ character.history|linebreaks }}
+        </div>
+
+    </div>
+    {% empty %}
+        <p>Персонажів поки немає.</p>
+    {% endfor %}
+</div>
+
+<!-- CHARACTER MODAL -->
+<div id="characterModal" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <div class="character-modal-content">
+        <img id="modalImage">
+        <h2 id="modalName"></h2>
+        <p id="modalDescription"></p>
+        <div id="modalHistory"></div>
+    </div>
+</div>
+
+{% endblock %}

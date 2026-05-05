@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Новини — FNAS{% endblock %}
+
+{% block content %}
+<h1>Новини</h1>
+
+<div class="news-grid">
+    {% for post in posts %}
+    <div class="news-card news-preview"
+         data-title="{{ post.title }}"
+         data-date="{{ post.created_at|date:'d.m.Y' }}">
+
+        <h2>{{ post.title }}</h2>
+        <span class="news-date">{{ post.created_at|date:"d.m.Y" }}</span>
+        <p>{{ post.content|truncatewords:20 }}</p>
+
+        <!-- ПРИХОВАНИЙ КОНТЕНТ (як в персонажів) -->
+        <div class="hidden-news-content" style="display:none;">
+            {{ post.content|linebreaks }}
+        </div>
+
+    </div>
+    {% empty %}
+    <p>Новин поки немає.</p>
+    {% endfor %}
+</div>
+
+<!-- NEWS MODAL -->
+<div id="newsModal" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <div class="news-modal-content">
+        <h2 id="newsModalTitle"></h2>
+        <div class="news-date" id="newsModalDate"></div>
+        <div id="newsModalContent"></div>
+    </div>
+</div>
+
+{% endblock %}

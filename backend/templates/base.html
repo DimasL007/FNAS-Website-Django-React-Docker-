@@ -1,0 +1,224 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="uk" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Five Nights At Stickman{% endblock %}</title>
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/frontend/images/32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="/frontend/images/16.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/frontend/css/style.css?v=6">
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="{% url 'index' %}">Головна</a>
+            <a href="{% url 'news' %}">Новини</a>
+            <a href="{% url 'characters' %}">Персонажі</a>
+            <a href="{% url 'gallery' %}">Галерея</a>
+            <a href="{% url 'feedback' %}">Контакти</a>
+        </div>
+        <button class="theme-toggle" id="themeToggle" title="Змінити тему">&#9788;</button>
+    </nav>
+
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>DimaL007, Five Nights At Stickman &copy; 2026</p>
+    </footer>
+
+    <!-- ===== THEME SCRIPT ===== -->
+    <script>
+        const toggle = document.getElementById('themeToggle');
+        const html = document.documentElement;
+        const saved = localStorage.getItem('theme') || 'dark';
+
+        html.setAttribute('data-theme', saved);
+        toggle.textContent = saved === 'dark' ? '☀' : '☾';
+
+        toggle.addEventListener('click', () => {
+            const current = html.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            html.setAttribute('data-theme', next);
+            localStorage.setItem('theme', next);
+            toggle.textContent = next === 'dark' ? '☀' : '☾';
+        });
+    </script>
+
+    <!-- ===== LIGHTBOX SCRIPT (ГАЛЕРЕЯ) ===== -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const lightbox = document.getElementById("lightbox");
+        if (!lightbox) return;
+
+        const lightboxImg = document.getElementById("lightbox-img");
+        const closeBtn = lightbox.querySelector(".lightbox-close");
+
+        document.querySelectorAll(".gallery-img").forEach(img => {
+            img.addEventListener("click", function() {
+                lightbox.style.display = "flex";
+                lightboxImg.src = this.src;
+                document.body.classList.add("modal-open");
+            });
+        });
+
+        function closeLightbox() {
+            lightbox.style.display = "none";
+            document.body.classList.remove("modal-open");
+        }
+
+        closeBtn.addEventListener("click", closeLightbox);
+
+        lightbox.addEventListener("click", function(e) {
+            if (e.target === lightbox) closeLightbox();
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") closeLightbox();
+        });
+
+    });
+    </script>
+
+    <!-- ===== CHARACTER MODAL SCRIPT ===== -->
+    <script>
+    document.addEventListener("DOMContentLoaded", function() {
+
+        const modal = document.getElementById("characterModal");
+        if (!modal) return;
+
+        const modalImg = document.getElementById("modalImage");
+        const modalName = document.getElementById("modalName");
+        const modalDesc = document.getElementById("modalDescription");
+        const modalHistory = document.getElementById("modalHistory");
+        const closeBtn = modal.querySelector(".lightbox-close");
+
+        document.querySelectorAll(".character-preview").forEach(card => {
+            card.addEventListener("click", function() {
+
+                modalImg.src = this.dataset.image || "";
+                modalName.textContent = this.dataset.name;
+                modalDesc.textContent = this.dataset.description;
+
+                const hiddenHistory = this.querySelector(".hidden-history");
+                modalHistory.innerHTML = hiddenHistory
+                    ? hiddenHistory.innerHTML
+                    : "";
+
+                modal.style.display = "flex";
+                document.body.classList.add("modal-open");
+            });
+        });
+
+        function closeModal() {
+            modal.style.display = "none";
+            document.body.classList.remove("modal-open");
+        }
+
+        closeBtn.addEventListener("click", closeModal);
+
+        modal.addEventListener("click", function(e) {
+            if (e.target === modal) closeModal();
+        });
+
+        document.addEventListener("keydown", function(e) {
+            if (e.key === "Escape") closeModal();
+        });
+
+    });
+    </script>
+
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const newsModal = document.getElementById("newsModal");
+    if (!newsModal) return;
+
+    const title = document.getElementById("newsModalTitle");
+    const date = document.getElementById("newsModalDate");
+    const content = document.getElementById("newsModalContent");
+    const closeBtn = newsModal.querySelector(".lightbox-close");
+
+    document.querySelectorAll(".news-preview").forEach(card => {
+        card.addEventListener("click", function() {
+
+            title.textContent = this.dataset.title;
+            date.textContent = this.dataset.date;
+            content.innerHTML = this.dataset.content;
+
+            newsModal.style.display = "flex";
+            document.body.classList.add("modal-open");
+        });
+    });
+
+    function closeNews() {
+        newsModal.style.display = "none";
+        document.body.classList.remove("modal-open");
+    }
+
+    closeBtn.addEventListener("click", closeNews);
+
+    newsModal.addEventListener("click", function(e) {
+        if (e.target === newsModal) closeNews();
+    });
+
+});
+    </script>
+
+<!-- ===== NEWS MODAL SCRIPT ===== -->
+    <script>
+document.addEventListener("DOMContentLoaded", function() {
+
+    const newsModal = document.getElementById("newsModal");
+    if (!newsModal) return;
+
+    const title = document.getElementById("newsModalTitle");
+    const date = document.getElementById("newsModalDate");
+    const content = document.getElementById("newsModalContent");
+    const closeBtn = newsModal.querySelector(".lightbox-close");
+
+    document.querySelectorAll(".news-preview").forEach(card => {
+        card.addEventListener("click", function() {
+
+            title.textContent = this.dataset.title;
+            date.textContent = this.dataset.date;
+
+            const hiddenContent = this.querySelector(".hidden-news-content");
+            content.innerHTML = hiddenContent
+                ? hiddenContent.innerHTML
+                : "";
+
+            newsModal.style.display = "flex";
+            document.body.classList.add("modal-open");
+        });
+    });
+
+    function closeNews() {
+        newsModal.style.display = "none";
+        document.body.classList.remove("modal-open");
+    }
+
+    closeBtn.addEventListener("click", closeNews);
+
+    newsModal.addEventListener("click", function(e) {
+        if (e.target === newsModal) closeNews();
+    });
+
+    document.addEventListener("keydown", function(e) {
+        if (e.key === "Escape") closeNews();
+    });
+
+});
+    </script>
+
+</body>
+</html>

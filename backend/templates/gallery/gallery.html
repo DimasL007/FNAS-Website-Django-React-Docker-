@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+
+{% block title %}Галерея — FNAS{% endblock %}
+
+{% block content %}
+<h1>Медіагалерея</h1>
+
+<div class="gallery-grid">
+{% for img in images %}
+<figure>
+    <img
+        src="{{ img.image.url }}"
+        alt="{{ img.title }}"
+        loading="lazy"
+        class="gallery-img">
+    <figcaption>{{ img.title }}</figcaption>
+</figure>
+{% empty %}
+<p>Зображень поки немає.</p>
+{% endfor %}
+</div>
+
+<!-- LIGHTBOX -->
+<div id="lightbox" class="lightbox">
+    <span class="lightbox-close">&times;</span>
+    <img id="lightbox-img" class="lightbox-img">
+</div>
+
+{% endblock %}

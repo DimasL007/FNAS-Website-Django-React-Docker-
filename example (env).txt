@@ -1,0 +1,11 @@
+# Django
+SECRET_KEY=example
+DEBUG=True
+ALLOWED_HOSTS=localhost,127.0.0.1
+
+# PostgreSQL
+POSTGRES_DB=exampleDataBase
+POSTGRES_USER=UserAdminDataBaseProjectExample
+POSTGRES_PASSWORD=examplepasswordproject
+POSTGRES_HOST=db
+POSTGRES_PORT=5432
